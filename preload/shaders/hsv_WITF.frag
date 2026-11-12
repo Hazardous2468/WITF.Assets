@@ -3,7 +3,12 @@
 //edited to work like Psych HSV. (For easier hue shifting)
 //V0.7a - Now has stealth glow!
 //V0.7.6a - Now has sudden and hidden stealth support for holds!
+//V1.1.3 - added redMult, greenMult, and blueMult because changing the note.color property doesn't seem to wanna play nice.
 
+
+uniform float _redMult;
+uniform float _greenMult;
+uniform float _blueMult;
 
 uniform float _hue;
 uniform float _sat;
@@ -95,7 +100,9 @@ void main() {
 	//vec2 uv = openfl_TextureCoordv;
 	//uv *= 5.0;
 	
-	
+	color.r *= _redMult;
+	color.g *= _greenMult;
+	color.b *= _blueMult;
 	
 	
 
