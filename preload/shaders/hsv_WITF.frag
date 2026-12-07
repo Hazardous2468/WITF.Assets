@@ -1,10 +1,10 @@
 #pragma header
 
-//edited to work like Psych HSV. (For easier hue shifting)
-//V0.7a - Now has stealth glow!
-//V0.7.6a - Now has sudden and hidden stealth support for holds!
-//V1.1.3 - added redMult, greenMult, and blueMult because changing the note.color property doesn't seem to wanna play nice.
-
+// Edited version of the regular hsv shader to work like Psych HSV (for easier hue shifting). 
+// v0.7a - Now has stealth glow!
+// v0.7.6a - Now has sudden and hidden stealth support for holds!
+// v1.1.3 - added redMult, greenMult, and blueMult because changing the note.color property doesn't seem to wanna play nice.
+// v1.2.0 - Fixed vanish holds being incorrect.
 
 uniform float _redMult;
 uniform float _greenMult;
@@ -144,11 +144,13 @@ void main() {
 
 		
 		//FUCK YOU VANISH MOD
+		float vvv = _stealthSustainVanishAmount/2.0;
+		vvv += 0.5; // ?????
 		float holdMix_Vanish_Hidden = smoothstep(_stealthSustainVanish_HiddenStart, _stealthSustainVanish_HiddenEnd, uvY_real);
-		holdMix_Vanish_Hidden = clamp(holdMix_Vanish_Hidden, 0.0, _stealthSustainVanishAmount);
+		holdMix_Vanish_Hidden = clamp(holdMix_Vanish_Hidden, 0.0, vvv);
 		
 		float holdMix_Vanish_Sudden = smoothstep(_stealthSustainVanish_SuddenStart, _stealthSustainVanish_SuddenEnd, uvY_real);
-		holdMix_Vanish_Sudden = clamp(holdMix_Vanish_Sudden, 0.0, _stealthSustainVanishAmount);
+		holdMix_Vanish_Sudden = clamp(holdMix_Vanish_Sudden, 0.0, vvv);
 		
 		float holdMix_Vanish = holdMix_Vanish_Hidden - (1.0-holdMix_Vanish_Sudden);
 		
