@@ -4,7 +4,7 @@
 // v0.7a - Now has stealth glow!
 // v0.7.6a - Now has sudden and hidden stealth support for holds!
 // v1.1.3 - added redMult, greenMult, and blueMult because changing the note.color property doesn't seem to wanna play nice.
-// v1.2.0 - Fixed vanish holds being incorrect.
+// v1.2.0 - Fixed vanish holds being incorrect. Also updated to account for the new hold UV's.
 
 uniform float _redMult;
 uniform float _greenMult;
@@ -116,13 +116,7 @@ void main() {
 	
 	if(_isHold){
 	
-		
-	
-		float uvY_real = openfl_TextureCoordv.y / _holdHeight;
-		float c = step(0.5,  fract(openfl_TextureCoordv.x * 4.0));
-		if(c >= 0.5){ //HOLD UV OFFSET
-			uvY_real = uvY_real + 1.0;
-		}
+		float uvY_real = 1.0 + (openfl_TextureCoordv.y / max(_holdHeight, 1e-5));
 		
 		
 		float holdMixSudden = smoothstep(_stealthSustainSuddenStart, _stealthSustainSuddenEnd, uvY_real);
